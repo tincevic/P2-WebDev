@@ -13,12 +13,12 @@
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat', sans-serif; /* set font for the entire website to Montserrat */
     height: 100%;
 }
 
 .logo {
-    max-width: 500px; /* Adjust this value to make the logo bigger or smaller */
+    max-width: 500px; /* I can adjust this value to make the logo bigger or smaller */
     height: auto;
     margin: 0 0 10px 0;
     display: block;
@@ -74,6 +74,17 @@ body {
 
 .product-footer .price {
     margin: 0;
+}
+
+.thumbs {
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+.thumb {
+    width: 50px;
+    margin: 10px;
 }
 
 .center {
