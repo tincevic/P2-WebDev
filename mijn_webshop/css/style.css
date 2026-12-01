@@ -24,6 +24,15 @@ body {
     display: block;
 }
 
+h2 {
+    font-family: 'Montserrat-Prince';
+    height: 100%;
+}
+
+.princefont {
+    font-family: 'Montserrat-Prince';
+    height: 100%;
+}
 #header p {
     margin: 0;
 }
@@ -76,15 +85,37 @@ body {
     margin: 0;
 }
 
+.image-container {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-container > img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
 .thumbs {
-    align-items: center;
-    justify-content: space-between;
-    margin: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
 }
 
 .thumb {
-    width: 50px;
-    margin: 10px;
+    width: 70px;
+    height: auto;
+    margin: 0;
+    border: 1px solid #e0a1f1;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.thumb:hover {
+    border-color: #7c1599;
 }
 
 .center {
@@ -115,13 +146,6 @@ body {
     gap: 30px;
     align-items: center;
     border-radius: 5px;
-}
-
-.detail-view img {
-    width: 50%;
-    height: auto;
-    display: block;
-    align-items: center;
 }
 
 .detail-info {

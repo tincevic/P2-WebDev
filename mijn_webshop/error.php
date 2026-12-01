@@ -11,7 +11,7 @@
     
 ?>
     <h2>Page not found!</h2>
-    <p>The page you were looking for doesn't exist (anymore). Check the link again, or <a href="index.php">go back to the home page</a>.</p>
+    <p>The page you were looking for doesn't exist (anymore). Check the link, or <a href="index.php">go back to the home page</a>.</p>
 <?php include "includes/footer.php"; ?>
 
 <!-- !!!! NOT DONE !!!! -->

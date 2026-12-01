@@ -5,8 +5,8 @@
     $stmt->execute([$id]);
     $products = $pdo->query("SELECT * FROM products")->fetchAll();
     $product = $stmt->fetch();
-    if (!$product) { # is there a valid product ID being requested? if not, return to main page
-        header("Location: index.php");
+    if (!$product) { # is there a valid product ID being requested? if not, go to error page
+        header("Location: error.php");
         exit;
     }
     $title = $product['name'] . " | The Wrecka Stow"; # find product name and put it in page title
@@ -15,11 +15,13 @@
 ?>
             <div class="row">
                 <div class="detail-view">
-                    <img id="large" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>"><!--find image and product title for alt in db-->
-                    <div class="thumbs">
-                        <img class="thumb" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>, photo 1">
-                        <img class="thumb" src="images/<?php echo $product['image']; ?>-2.jpg" alt="<?php echo $product['name'] ?>, photo 2">
-                        <img class="thumb" src="images/<?php echo $product['image']; ?>-3.jpg" alt="<?php echo $product['name'] ?>, photo 3">
+                    <div class="img-container">
+                        <img id="large" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>"><!--find image and product title for alt in db-->
+                        <div class="thumbs">
+                            <img class="thumb" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>, photo 1">
+                            <img class="thumb" src="images/<?php echo $product['image']; ?>-2.jpg" alt="<?php echo $product['name'] ?>, photo 2">
+                            <img class="thumb" src="images/<?php echo $product['image']; ?>-3.jpg" alt="<?php echo $product['name'] ?>, photo 3">
+                        </div>
                     </div>
                     <script>
                         const large = document.getElementById("large");

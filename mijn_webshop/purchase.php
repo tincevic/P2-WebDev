@@ -5,8 +5,8 @@
     $stmt->execute([$id]);
     $products = $pdo->query("SELECT * FROM products")->fetchAll();
     $product = $stmt->fetch();
-    if (!$product) { # is there a valid product ID being requested? if not, return to main page
-        header("Location: index.php");
+    if (!$product) { # is there a valid product ID being requested? if not, send user to error page
+        header("Location: error.php");
         exit;
     }
     $title = "Purchasing " . $product['name'] . " | The Wrecka Stow"; # find product name and put it in page title
