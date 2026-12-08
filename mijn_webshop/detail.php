@@ -1,9 +1,9 @@
 <?php
     include "includes/db.php";
-    $id = $_GET['id'] ?? 0;
-    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+    $id = $_GET['id'] ?? 0; # fetch product ID from URL. if not set, default to 0 and trigger error page
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?"); # find specific product from id
     $stmt->execute([$id]);
-    $products = $pdo->query("SELECT * FROM products")->fetchAll();
+    $products = $pdo->query("SELECT * FROM products")->fetchAll(); # find all products
     $product = $stmt->fetch();
     if (!$product) { # is there a valid product ID being requested? if not, go to error page
         header("Location: error.php");
@@ -15,10 +15,10 @@
 ?>
             <div class="row">
                 <div class="detail-view">
-                    <div class="img-container">
+                    <div class="image-container">
                         <img id="large" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>"><!--find image and product title for alt in db-->
                         <div class="thumbs">
-                            <img class="thumb" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>, photo 1">
+                            <img class="thumb" src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name'] ?>, photo 1"><!--smaller images-->
                             <img class="thumb" src="images/<?php echo $product['image']; ?>-2.jpg" alt="<?php echo $product['name'] ?>, photo 2">
                             <img class="thumb" src="images/<?php echo $product['image']; ?>-3.jpg" alt="<?php echo $product['name'] ?>, photo 3">
                         </div>
@@ -46,19 +46,34 @@
                 </div>
             </div>
 
-            <div class="other-products-box">
+            <div class="other-products">
                 <h3 class="center">Other Products</h3>
-                <div class="row"><!--list all other products again-->
-                    <?php foreach ($products as $product) { ?>
+                    <div class="row"> <!--this row contains all the products. generate one div for each product and read from db-->
+                        <?php foreach ($products as $product) { ?>
                         <div class="product">
-                            <img src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name']; ?>">
-                            <h3><?php echo $product['name'] ?></h3>
-                            <div class="product-footer">
-                                <p class="price">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
-                                <a href="detail.php?id=<?php echo $product['id']; ?>" class="view-btn">View</a>
+                            <div class="flip">
+                                <div class="flip-inside">
+                                    <div class="front">
+                                        <div class="product-image">
+                                            <img src="images/<?php echo $product['image']; ?>.jpg" alt="<?php echo $product['name']; ?>">
+                                        </div>
+                                        <h3><?php echo $product['name'] ?></h3>
+                                        <div class="product-footer">
+                                            <p class="price">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
+                                        </div>
+                                    </div>
+                                    <div class="back">
+                                        <h3><?php echo $product['name'] ?></h3>
+                                        <p><?php echo $product['description'] ?></p>
+                                        <div class="product-footer">
+                                            <p class="price">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
+                                            <a href="detail.php?id=<?php echo $product['id']; ?>" class="view-btn">View</a>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    <?php } ?>
+                    <?php } ?>    
                 </div>
             </div>
 <?php include "includes/footer.php"; ?>

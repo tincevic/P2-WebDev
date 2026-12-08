@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speedrun</title>
+    <link rel="icon" type="image/x-icon" href="../Assets/favicon.ico">
+
+    <style>
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('../Assets/montserrat.ttf');
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 300px;
+            height: 300px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .block img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .bottom-row {
+            width: 85%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            background-color: #7c1599;
+            color: white;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 24px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .view-btn:hover {
+            background-color: #a91dcf;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="block">
+        <img src="../mijn_webshop/images/1999.jpg" alt="Speedrun">
+
+        <h2><strong>Prince - 1999</strong></h2>
+
+        <div class="bottom-row">
+            <span class="price">€19.99</span>
+            <a href="detail.php" class="view-btn">+</a>
+        </div>
+    </div>
+</body>
+</html>

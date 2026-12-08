@@ -8,7 +8,6 @@
     $dir = ""; # directory for style.css and asset linking
     $title = "Thank You! | The Wrecka Stow"; # page title
 
-
     $name = htmlspecialchars($_POST['Firstname'] ?? '');
     $surname = $_POST['Surname'] ?? '';
     $email = $_POST['E-mail'] ?? '';
