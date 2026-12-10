@@ -31,14 +31,14 @@
                 </div>
                 <div class="field">
                     <label for="Amount">Amount:</label>
-                    <input type="number" id="Amount" name="Amount" placeholder="1" min="1" max="10"required>
+                    <input type="number" id="Amount" name="Amount" placeholder="1" min="1" max="10"required><!--bar user from purchasing more than 10 or less than 1-->
                 </div>
                 <div class="field">
                     <input type="checkbox" id="Terms" name="Terms" required>
                     <label for="Terms">I agree to the terms and conditions</label>
                 </div>
                 <div class="field check">
-                    <input type="submit" value="Submit" class="button">
+                    <input type="submit" value="Submit" class="button"><!--submit button; sends form data to thanks.php-->
                 </div>
             </form>
         </div> <!--end of content-->

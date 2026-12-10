@@ -1,6 +1,6 @@
 </div> <!--end of content-->
         <div id="footer">
-            &copy; <?php echo date("Y"); ?> The Wrecka Stow
+            &copy; <?php echo date("Y"); ?> The Wrecka Stow<!--copyright symbol with current year-->
             <small>All Rights Reserved!</small>
 
             <small><small>Disclaimer: The Wrecka Stow is not affiliated with any record labels. All rights to the music and artwork belong to their respective owners.</small></small>

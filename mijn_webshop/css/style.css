@@ -1,8 +1,8 @@
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* padding and margin are included in the width and height of elements */
 }
 
-@keyframes appear {
+@keyframes appear { /* appearance anim for products */
     0% {
         opacity: 0;
         transform: translateY(30px); 
@@ -13,16 +13,22 @@
     }
 }
 
-@keyframes banner {
+@keyframes banner { /* moving banner anim */
     0% {
         transform: translateX(100vw);
+    }
+    35% {
+        transform: translateX(0);
+    }
+    65% {
+        transform: translateX(0);
     }
     100% {
         transform: translateX(-100vw);
     }
 }
 
-@keyframes confetti {
+@keyframes confetti { /* moving confetti anim. simple as can be :D */
     0% {
         transform: translateY(-10vh) rotate(0deg);
     }
@@ -31,25 +37,25 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /* disable animations and transitions for users who prefer reduced motion */
 * {
     animation: none !important;
     transition: none !important;
     }
 }
 
-@font-face {
+@font-face { /* custom font */
     font-family: 'Montserrat';
     src: url('../../Assets/montserrat.ttf');
 }
 
-@font-face {
+@font-face { /* custom font 2: electric boogaloo. this is because one of the album titles requires a non-unicode character */
     font-family: 'Montserrat-Prince';
     src: url('../../Assets/MontserratPrince.ttf');
 }
 
 /* challenge 3.1 */
-:root {
+:root { /* define colour pallette and fonts */
     --main: #7c1599;
     --hover: #a91dcf;
     --border: #e0a1f1;
@@ -60,7 +66,7 @@
     --fontsp: 'Montserrat-Prince';
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) { /* dark mode */
     :root {
         --main: #e37eff;
         --hover: #f0b9ff;
@@ -70,7 +76,7 @@
     }
 }
 
-html, body {
+html, body { /* no icky white border around everything */
     margin: 0;
     padding: 0;
     width: 100%;
@@ -92,7 +98,7 @@ body {
 }
 
 h2 {
-    font-family: var(--fontsp);
+    font-family: var(--fontsp); /* custom font */
     height: 100%;
 }
 
@@ -111,28 +117,30 @@ h2 {
 
 .row {
     display: flex;
-    gap: 20px;
+    /* I did not do challenge 5.1 because using grid fucks up literally everything else and, at least in this case, it's easier to use flexbox 
+    also, since I'm here, I also didn't do the other challenges, they would mostly just make this website look far worse and 'sloppy' or seek too much attention (also I'm tired) */
+    gap: 20px; /* space between products */
     padding: 10px;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* allow products to wrap to the next line if they don't fit in one row */
 }
 
 .product {
-    animation: appear 0.8s ease-out backwards;
-    flex: 1 1 200px;
+    animation: appear 0.8s ease-out backwards; /* when user enters page, this animation plays once */
+    flex: 1 1 200px; /* allow products to grow and shrink, with a base width of 200px */
     max-width: 250px;
     font-size: 14px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s; /* smooth transition for hover effects */
 }
 
-.product:nth-child(2) { animation-delay: 0.1s; }
+.product:nth-child(2) { animation-delay: 0.1s; } /* staggering appearance of products*/
 .product:nth-child(3) { animation-delay: 0.2s; }
 .product:nth-child(4) { animation-delay: 0.3s; }
 .product:nth-child(5) { animation-delay: 0.4s; }
 .product:nth-child(6) { animation-delay: 0.5s; }
 
-.product:hover {
+.product:hover { /* animation playing when hovering over product */
     transform: translateY(-10px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -141,7 +149,7 @@ h2 {
 
 .banner {
     overflow: hidden;
-    animation: banner 10s linear infinite;
+    animation: banner 30s linear infinite;
 }
 
 .banner p {
@@ -173,6 +181,14 @@ h2 {
     height: auto;
 }
 
+input {
+    background-color: var(--midbg); /* adding variables for colors */
+    color: var(--main);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: var(--font1);
+}
+
 .product h3 {
     font-family: var(--fontsp);
     text-align: center;
@@ -182,7 +198,7 @@ h2 {
 
 .product-footer {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* price on the left, button on the right */
     align-items: center;
     margin-top: 10px;
 }
@@ -196,7 +212,7 @@ h2 {
     height: 350px;
 }
 
-.flip-inside {
+.flip-inside { /* flip when hovering over product */
     position: relative;
     width: 100%;
     height: 100%;
@@ -235,11 +251,11 @@ h2 {
     transition: transform 0.3s ease;
 }
 
-.image-container:hover {
+.image-container:hover { /* make image slightly bigger on detail page when hovering over it */
     transform: scale(1.05);
 }
 
-.thumbs {
+.thumbs { /* small thumbnails below main image on detail page */
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -263,7 +279,8 @@ h2 {
 .center {
     text-align: center;
 }
-.view-btn {
+
+.view-btn { /* button on product flip side to view details */
     display: inline-block;
     align-self: flex-end;
     text-decoration: none;
@@ -272,7 +289,7 @@ h2 {
     padding: 5px 10px;
     font-size: 12px;
     border-radius: 3px;
-    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s; /* smooth transition for hover effects */
 }
 
 .view-btn:hover {
@@ -281,7 +298,7 @@ h2 {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.detail-view {
+.detail-view { /* container for product details on detail page */
     background-color: var(--bg);
     border: 1px solid var(--border);
     padding: 30px;
@@ -333,7 +350,7 @@ h2 {
     margin-bottom: 5px;
 }
 
-.buy-btn {
+.buy-btn { /* button on detail page to buy product */
     text-decoration: none;
     background-color: var(--main);
     color: var(--bg);
@@ -349,7 +366,7 @@ h2 {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.buy-btn:active {
+.buy-btn:active { /* push down button when clicked */
     transform: translateY(2px);
     box-shadow: none;
     background-color: var(--main);

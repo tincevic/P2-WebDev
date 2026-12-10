@@ -9,8 +9,8 @@
     $title = "Thank You! | The Wrecka Stow"; # page title
 
     $name = htmlspecialchars($_POST['Firstname'] ?? '');
-    $surname = $_POST['Surname'] ?? '';
-    $email = $_POST['E-mail'] ?? '';
+    $surname = htmlspecialchars($_POST['Surname'] ?? '');
+    $email = htmlspecialchars($_POST['E-mail'] ?? '');
     $amount = (int) ($_POST['Amount'] ?? 1);
     $product_id = (int) $_POST['product_id'];
     if ($amount < 1 || $amount > 10 || !isset($_POST['Terms'])) { # error validation

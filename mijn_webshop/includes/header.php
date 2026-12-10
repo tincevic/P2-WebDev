@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $title; ?></title>
     <link rel="stylesheet" href="<?php echo $dir; ?>css/style.css">
-    <link rel="icon" type="image/x-icon" href="<?php echo $dir; ?>../../Assets/favicon.ico"><!--this favicon is temporary-->
+    <link rel="icon" type="image/x-icon" href="<?php echo $dir; ?>../../Assets/favicon.ico"><!--this favicon was temporary but I never managed to make a new one...whatever-->
 </head>
 <body>
     <div id="container">
@@ -14,9 +14,8 @@
                 <img src="<?php echo $dir; ?>../../Assets/wreckastow.png" alt="The Wrecka Stow" class="logo">
             </a>
             <p><i>Your one-stop shop for music from Yugoslavia</i></p>
-            <p><i><small>Free shipping on orders over &euro;50,&ndash;</small></i></p>
             <div class="banner">
-                <p>🚚 FREE SHIPPING from &euro; 50 · ⭐ All items restocked · 🎁 Code CSS10 = 10% discount</p>
+                <p>FREE SHIPPING on orders over &euro;50,&ndash; · All items restocked · 10% Christmas discount</p><!--moving banner-->
             </div>
         </div> <!--end of header-->
         <div id="content">
