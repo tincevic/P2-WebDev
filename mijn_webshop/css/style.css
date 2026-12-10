@@ -2,6 +2,42 @@
     box-sizing: border-box;
 }
 
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px); 
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes banner {
+    0% {
+        transform: translateX(100vw);
+    }
+    100% {
+        transform: translateX(-100vw);
+    }
+}
+
+@keyframes confetti {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+* {
+    animation: none !important;
+    transition: none !important;
+    }
+}
+
 @font-face {
     font-family: 'Montserrat';
     src: url('../../Assets/montserrat.ttf');
@@ -12,8 +48,39 @@
     src: url('../../Assets/MontserratPrince.ttf');
 }
 
+/* challenge 3.1 */
+:root {
+    --main: #7c1599;
+    --hover: #a91dcf;
+    --border: #e0a1f1;
+    --midbg: #eecdf7;
+    --bg: #ffffff;
+
+    --font1: 'Montserrat', sans-serif;
+    --fontsp: 'Montserrat-Prince';
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --main: #e37eff;
+        --hover: #f0b9ff;
+        --border: #ab34cc;
+        --midbg: #572166;
+        --bg: #32013f;
+    }
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
 body {
-    font-family: 'Montserrat', sans-serif; /* set font for the entire website to Montserrat */
+    font-family: var(--font1); /* set font for the entire website to Montserrat */
+    color: var(--main);
     height: 100%;
 }
 
@@ -25,22 +92,21 @@ body {
 }
 
 h2 {
-    font-family: 'Montserrat-Prince';
+    font-family: var(--fontsp);
     height: 100%;
 }
 
 .princefont {
-    font-family: 'Montserrat-Prince';
+    font-family: var(--fontsp);
     height: 100%;
 }
+
 #header p {
     margin: 0;
 }
 
 #container {
     width: 100%;
-    margin: 0 auto;
-    padding: 20px;
 }
 
 .row {
@@ -53,16 +119,53 @@ h2 {
 }
 
 .product {
+    animation: appear 0.8s ease-out backwards;
     flex: 1 1 200px;
     max-width: 250px;
     font-size: 14px;
-    color: #7c1599;
     transition: transform 0.3s, box-shadow 0.3s;
 }
+
+.product:nth-child(2) { animation-delay: 0.1s; }
+.product:nth-child(3) { animation-delay: 0.2s; }
+.product:nth-child(4) { animation-delay: 0.3s; }
+.product:nth-child(5) { animation-delay: 0.4s; }
+.product:nth-child(6) { animation-delay: 0.5s; }
 
 .product:hover {
     transform: translateY(-10px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* challenge 4.3 */
+
+.banner {
+    overflow: hidden;
+    animation: banner 10s linear infinite;
+}
+
+.banner p {
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* challenge 4.4 */
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti span {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 20px;
+    animation-name: confetti;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
 }
 
 .product img {
@@ -71,7 +174,7 @@ h2 {
 }
 
 .product h3 {
-    font-family: 'Montserrat-Prince', sans-serif;
+    font-family: var(--fontsp);
     text-align: center;
     font-size: 14px;
     margin: 10px 0;
@@ -99,8 +202,8 @@ h2 {
     height: 100%;
     transform-style: preserve-3d;
     transition: transform 0.6s;
-    border: 1px solid #e0a1f1;
-    background-color: white;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
     padding: 10px;
 }
 
@@ -116,27 +219,24 @@ h2 {
     height: 100%;
     padding: 10px;
     backface-visibility: hidden;
-    background: white;
+    background: var(--bg);
 }
 
 .back {
     transform: rotateY(180deg);
 }
 
-.back .view-btn {
-    align-self: flex-end;
-}
+/* challenge 2.2 */
 
 .image-container {
     width: 50%;
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease;
 }
 
-.image-container > img {
-    width: 100%;
-    height: auto;
-    display: block;
+.image-container:hover {
+    transform: scale(1.05);
 }
 
 .thumbs {
@@ -151,13 +251,13 @@ h2 {
     width: 70px;
     height: auto;
     margin: 0;
-    border: 1px solid #e0a1f1;
+    border: 1px solid var(--border);
     border-radius: 5px;
     cursor: pointer;
 }
 
 .thumb:hover {
-    border-color: #7c1599;
+    border-color: var(--main);
 }
 
 .center {
@@ -167,8 +267,8 @@ h2 {
     display: inline-block;
     align-self: flex-end;
     text-decoration: none;
-    background-color: #7c1599;
-    color: #ffffff;
+    background-color: var(--main);
+    color: var(--bg);
     padding: 5px 10px;
     font-size: 12px;
     border-radius: 3px;
@@ -176,15 +276,14 @@ h2 {
 }
 
 .view-btn:hover {
-    background-color: #a91dcf;
+    background-color: var(--hover);
     transform: translateY(-3px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .detail-view {
-    background-color: #ffffff;
-    color: #7c1599;
-    border: 1px solid #e0a1f1;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
     padding: 30px;
     width: 100%;
     max-width: 1100px;
@@ -202,7 +301,7 @@ h2 {
 }
 
 .detail-info h2 {
-    font-family: 'Montserrat-Prince', sans-serif;
+    font-family: var(--fontsp);
     margin: 0 0 10px 0;
     font-size: 22px;
 }
@@ -236,8 +335,8 @@ h2 {
 
 .buy-btn {
     text-decoration: none;
-    background-color: #7c1599;
-    color: #ffffff;
+    background-color: var(--main);
+    color: var(--bg);
     padding: 5px 10px;
     font-size: 12px;
     border-radius: 3px;
@@ -246,19 +345,18 @@ h2 {
 }
 
 .buy-btn:hover {
-    background-color: #a91dcf;
+    background-color: var(--hover);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .buy-btn:active {
     transform: translateY(2px);
     box-shadow: none;
-    background-color: #7c1599;
+    background-color: var(--main);
 }
 
 #header {
-    background-color: white;
-    color: #7c1599;
+    background-color: var(--bg);
     padding: 30px;
     display: flex;
     flex-direction: column;
@@ -267,14 +365,12 @@ h2 {
 }
 
 #content {
-    background-color: #eecdf7;
+    background-color: var(--midbg);
     padding: 30px;
-    border-radius: 8px;
 }
 
 #footer {
-    background-color: #ffffff;
-    color: #7c1599;
+    background-color: var(--bg);
     padding: 30px;
     display: flex;
     flex-direction: column;

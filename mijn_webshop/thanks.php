@@ -39,7 +39,22 @@
     include "includes/header.php"; # merge it all into one PHP block
 ?>
             <h2>Thank you, <?php echo $name; ?>!</h2><!--return name submitted in form-->
-            <p class="princefont">Your purchase of <?php echo $product['name']; ?> has been received.</p><!--return product purchased in form-->
+            <?php
+                $colors = ['#ff4757', '#ffa502', '#2ed573', '#1e90ff', '#ff6b81', '#a55eea', '#eccc68'];
+            ?>
+
+            <div class="confetti">
+                <?php for ($i = 0; $i < 50; $i++): ?>
+                    <?php
+                        $left = rand(0, 100);
+                        $duration = rand(3, 5); // 2.5s tot 6.5s
+                        $delay = (rand(0, 5)); // 0s tot -5.0s zodat confetti direct op het scherm zichtbaar is
+                        $color = $colors[array_rand($colors)];
+                    ?>
+                    <span style="left: <?= $left ?>%; background-color: <?= $color ?>; animation-duration: <?= $duration ?>s; animation-delay: <?= $delay ?>s;"></span>
+                <?php endfor; ?>
+            </div>
+            <p class="princefont">Your purchase of <?php echo $product['name']; ?> has been received.</p><!--return product purchased in form. using custom font since one of the products has it-->
             
             <p>
                 Amount: <?php echo htmlspecialchars($amount); ?><br>

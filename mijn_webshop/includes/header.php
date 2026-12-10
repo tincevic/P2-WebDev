@@ -15,5 +15,8 @@
             </a>
             <p><i>Your one-stop shop for music from Yugoslavia</i></p>
             <p><i><small>Free shipping on orders over &euro;50,&ndash;</small></i></p>
+            <div class="banner">
+                <p>🚚 FREE SHIPPING from &euro; 50 · ⭐ All items restocked · 🎁 Code CSS10 = 10% discount</p>
+            </div>
         </div> <!--end of header-->
         <div id="content">
